@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="CookMate - AI-powered cooking assistant. Snap your ingredients or type them in and get instant recipe suggestions.">
+  <meta name="theme-color" content="#FF6B35">
+  <title>CookMate — What can I cook today?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ═══════════════ SCREEN: HOME ═══════════════ -->
+    <section id="screen-home" class="screen active">
+      <div class="screen-content">
+        <div class="home-header">
+          <div class="logo-badge">🍳</div>
+          <h1 class="home-title">What can I cook<br><span class="highlight">today?</span></h1>
+          <p class="home-subtitle">Snap your ingredients or type them in — I'll find you the perfect recipe.</p>
+        </div>
+
+        <div class="upload-area" id="upload-area">
+          <input type="file" id="image-input" accept="image/*" capture="environment" hidden>
+          <div class="upload-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="16" fill="currentColor" fill-opacity="0.08"/>
+              <path d="M24 17V31M17 24H31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="upload-text">Snap your ingredients</p>
+          <p class="upload-hint">Take a photo or upload an image</p>
+        </div>
+
+        <div class="image-preview-container" id="image-preview-container" style="display:none;">
+          <img id="image-preview" class="image-preview" alt="Ingredient preview">
+          <button id="remove-image-btn" class="remove-image-btn" aria-label="Remove image">×</button>
+        </div>
+
+        <div class="divider-text"><span>or type them in</span></div>
+
+        <div class="input-group">
+          <input
+            type="text"
+            id="ingredient-input"
+            class="text-input"
+            placeholder="e.g., eggs, tomatoes, rice, butter..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="section-label">Cooking Mode</div>
+        <div class="mode-selector" id="mode-selector">
+          <button class="mode-btn" data-mode="lazy">
+            <span class="mode-emoji">😴</span>
+            <span class="mode-label">Lazy</span>
+          </button>
+          <button class="mode-btn active" data-mode="quick">
+            <span class="mode-emoji">⚡</span>
+            <span class="mode-label">Quick</span>
+          </button>
+          <button class="mode-btn" data-mode="cook">
+            <span class="mode-emoji">💪</span>
+            <span class="mode-label">Cook</span>
+          </button>
+        </div>
+
+        <div class="diet-row">
+          <div class="section-label" style="margin-bottom:0">Diet Preference</div>
+          <div class="toggle-group" id="diet-toggle">
+            <button class="toggle-btn active" data-diet="veg">🥬 Veg</button>
+            <button class="toggle-btn" data-diet="nonveg">🍗 Non-Veg</button>
+          </div>
+        </div>
+
+        <button id="find-recipes-btn" class="cta-btn">
+          <span class="cta-text">Find Recipes</span>
+          <span class="cta-icon">🍳</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SCREEN: INGREDIENT REVIEW ═══════════════ -->
+    <section id="screen-review" class="screen">
+      <div class="screen-content">
+        <div class="screen-header">
+          <button class="back-btn" data-navigate="home" aria-label="Go back">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M15 19L8 12L15 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <h2 class="screen-title">Review Ingredients</h2>
+          <div style="width:24px"></div>
+        </div>
+
+        <p class="review-subtitle" id="ingredient-count">0 ingredients found</p>
+
+        <div class="chips-container" id="chips-container">
+          <!-- Chips inserted by JS -->
+        </div>
+
+        <div class="add-ingredient-row">
+          <input
+            type="text"
+            id="add-ingredient-input"
+            class="text-input"
+            placeholder="Add an ingredient..."
+          >
+          <button id="add-ingredient-btn" class="add-btn" aria-label="Add ingredient">+</button>
+        </div>
+
+        <button id="generate-recipes-btn" class="cta-btn">
+          <span class="cta-text">Generate Recipes</span>
+          <span class="cta-icon">✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SCREEN: RECIPE LIST ═══════════════ -->
+    <section id="screen-recipes" class="screen">
+      <div class="screen-content">
+        <div class="screen-header">
+          <button class="back-btn" data-navigate="review" aria-label="Go back">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M15 19L8 12L15 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <h2 class="screen-title">Your Recipes</h2>
+          <div style="width:24px"></div>
+        </div>
+
+        <p class="review-subtitle" id="recipe-count">Found 3 recipes for you</p>
+
+        <div class="recipe-list" id="recipe-list">
+          <!-- Recipe cards inserted by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SCREEN: RECIPE DETAIL ═══════════════ -->
+    <section id="screen-detail" class="screen">
+      <div class="screen-content">
+        <div class="screen-header">
+          <button class="back-btn" data-navigate="recipes" aria-label="Go back">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M15 19L8 12L15 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <h2 class="screen-title" id="detail-title">Recipe</h2>
+          <div style="width:24px"></div>
+        </div>
+
+        <div id="detail-content">
+          <!-- Detail content inserted by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LOADING OVERLAY ═══════════════ -->
+    <div id="loading-overlay" class="loading-overlay" style="display:none;">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p class="loading-text" id="loading-text">Detecting ingredients...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
